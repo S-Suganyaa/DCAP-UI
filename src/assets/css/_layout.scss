@@ -1,0 +1,50 @@
+
+@mixin btn-template {
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  white-space: nowrap;
+}
+
+@mixin standard-button {
+  @include btn-template;
+  border-radius: 3px;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.42857143;
+  vertical-align: middle;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  cursor: pointer;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+@mixin button-blank($col) {
+  background-color: $col !important;
+  border-color: $col !important;
+}
+
+.btn {
+  @include standard-button;
+
+  &.btn-outline-blue-grey.btn-sm.Ripple-parent {
+    border: 2px solid $abs-navy-blue_light !important;
+    color: $abs-navy-blue_light !important;
+    background-color: #fff !important;
+  }
+
+  &.blue-grey.m-r-sm.statistics-buttons {
+    background-color: $abs-navy-blue_light !important;
+  }
+
+  &.btn-warning.statistics-buttons.m-r-sm {
+    background-color: $abs--orange !important;
+  }
+}
